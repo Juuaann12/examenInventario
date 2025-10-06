@@ -1,0 +1,49 @@
+<div class="container mt-5">
+  <div class="row">
+    <div class="col-md-4"></div>
+  </div>
+  <div class="row">
+    <div class="col-md-4">
+      <h4>Agregar Producto</h4>
+      <div class="mb-3">
+        <label class="form-label">Nombre del Producto:</label>
+        <input type="text" class="form-control" [(ngModel)]="nombre" />
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Cantidad:</label>
+        <input type="number" class="form-control" [(ngModel)]="cantidad" />
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Precio:</label>
+        <input type="number" class="form-control" [(ngModel)]="precio" />
+      </div>
+      <button class="btn btn-primary" (click)="agregarProducto()">Agregar</button>
+    </div>
+
+    <div class="col-md-8">
+      <h2 class="mb-4">Gestión de Inventario</h2>
+      <h4>Lista de Productos</h4>
+      <table class="table table-bordered mt-3">
+        <thead class="table-light">
+          <tr>
+            <th>Nombre del Producto</th>
+            <th>Cantidad</th>
+            <th>Precio</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let p of productos; let i = index">
+            <td>{{ p.nombre }}</td>
+            <td>{{ p.cantidad }}</td>
+            <td>${{ p.precio.toFixed(2) }}</td>
+            <td>
+              <button class="btn btn-warning me-2">Editar</button>
+              <button class="btn btn-danger">Eliminar</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
